@@ -1,14 +1,13 @@
 Summary:	SJP.pl Polish dictionary for ispell
 Summary(pl.UTF-8):	Słownik polski SJP.pl dla ispella
 Name:		ispell-pl-alt
-Version:	20260301
+Version:	20261204
 Release:	1
-License:	Creative Commons License (see COPYING)
+License:	GPL v2 or LGPL v2.1 or MPL v1.1 or Apache v2.0 or CC-BY v4.0
 Group:		Applications/Text
-Source0:	http://sjp.pl/slownik/ort/sjp-ispell-pl-%{version}-src.tar.bz2
-# Source0-md5:	011babbcf155ac26d01f56b755473fe9
-Source1:	http://creativecommons.org/licenses/sa/1.0/legalcode
-URL:		http://www.sjp.pl/slownik/ort/
+Source0:	https://sjp.pl/sl/ort/sjp-ispell-pl-%{version}-src.tar.bz2
+# Source0-md5:	dd393f4da8cac5c43a2bc8530b3460a2
+URL:		https://sjp.pl/sl/ort/
 BuildRequires:	ispell >= 3.2.06
 Requires:	ispell >= 3.2.06
 Obsoletes:	ispell-polish
@@ -35,8 +34,6 @@ słowników.
 %build
 ./build A *
 
-cp %{SOURCE1} ./legalcode.html
-
 %install
 rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT%{_libdir}/ispell
@@ -49,5 +46,5 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc README legalcode.html
+%doc README
 %{_libdir}/ispell/polish-alt.*
